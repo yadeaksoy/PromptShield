@@ -5,7 +5,7 @@ PromptShield is a hybrid LLM security middleware (firewall) prototype built with
 ## Architecture
 
 1. **Layer 1 — Deterministic Filtering (`scanner.py`):**
-   - **PII Redaction:** Detects and masks API keys (`sk-...`), email addresses, Turkish phone numbers, and 11-digit national ID numbers before any further processing.
+   - **PII Redaction:** Detects and masks API keys (`sk-...`), email addresses, phone numbers, and national ID numbers before any further processing.
    - **Normalized Regex Matching:** Converts Turkish characters to ASCII equivalents (`çğıöşü` -> `cgiosu`) and catches known instruction-override, role-hijacking, and unauthorized data extraction patterns with zero latency.
 
 2. **Layer 2 — Semantic Analysis (LLM-as-a-Judge):**
